@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d7f3ee">
+  <title>SysPet — Otter Edition</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/expressions.css">
+  <link rel="stylesheet" href="css/river-themes.css">
+  <link rel="stylesheet" href="css/test-thresholds.css">
+</head>
+<body>
+  <div class="ambient-scene" aria-hidden="true">
+    <span class="ambient-sun"></span>
+    <div class="forest forest-far"><i class="pine" style="--x:0%;--w:15vw;--h:31vh"></i><i class="pine" style="--x:12%;--w:17vw;--h:38vh"></i><i class="pine" style="--x:27%;--w:14vw;--h:28vh"></i><i class="pine" style="--x:39%;--w:18vw;--h:39vh"></i><i class="pine" style="--x:55%;--w:15vw;--h:32vh"></i><i class="pine" style="--x:68%;--w:18vw;--h:40vh"></i><i class="pine" style="--x:85%;--w:17vw;--h:31vh"></i></div>
+    <div class="forest forest-near"><i class="pine" style="--x:-4%;--w:20vw;--h:28vh"></i><i class="pine" style="--x:12%;--w:18vw;--h:34vh"></i><i class="pine" style="--x:29%;--w:22vw;--h:26vh"></i><i class="pine" style="--x:47%;--w:19vw;--h:35vh"></i><i class="pine" style="--x:65%;--w:21vw;--h:29vh"></i><i class="pine" style="--x:84%;--w:21vw;--h:37vh"></i></div>
+    <div class="forest-mist mist-one"></div><div class="forest-mist mist-two"></div>
+    <div class="ambient-river river-back"></div><div class="ambient-river river-front"><span class="river-glimmer"></span></div>
+    <i class="firefly firefly-one"></i><i class="firefly firefly-two"></i><i class="firefly firefly-three"></i><i class="firefly firefly-four"></i><i class="firefly firefly-five"></i>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="SysPet home"><span class="brand-mark" aria-hidden="true">✦</span><span>SysPet <small>OTTER EDITION</small></span></a>
+    <div class="topbar-right"><span class="connection"><i></i><span id="connection-label">Connecting to your otter…</span></span><button class="button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button><a class="button button-soft" href="report.html">Last-hour report <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main class="page-shell">
+    <div id="test-mode-banner" class="threshold-profile-note" role="status" hidden></div>
+    <div id="threshold-profile-note" class="threshold-profile-note" role="status" hidden>TEST THRESHOLDS · CPU and memory moods take priority over disk. Check the disk warning in Recent alerts.</div>
+    <section class="intro"><div><p class="eyebrow">A tiny friend for your computer</p><h1>Your computer has feelings.<br><span>Meet your otter.</span></h1></div><p class="intro-note">A little otter who changes with the real pulse of your system.</p></section>
+
+    <section class="dashboard-grid" aria-label="Live system pet dashboard">
+      <article class="card pet-card" id="pet-card">
+        <div class="card-heading"><div><p class="eyebrow">Right now</p><h2 id="mood-title">Waiting for data</h2></div><div class="mood-actions"><span class="mood-pill" id="mood-pill">Getting comfy</span><label class="mood-preview-control"><span class="sr-only">Preview an otter mood</span><select id="mood-preview" aria-label="Preview an otter mood"><option value="live">Live</option><option value="happy">Happy preview</option><option value="tired">Tired preview</option><option value="hungry">Hungry preview</option><option value="feverish">Feverish preview</option><option value="scared">Scared preview</option><option value="worried">Worried preview</option><option value="sleeping">Sleeping preview</option></select></label></div></div>
+        <div class="pet-stage" id="pet-stage" data-mood="happy">
+          <div class="water water-back"></div><div class="water water-front"></div>
+          <div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✧</div>
+          <div id="main-otter" class="main-otter" aria-label="Animated otter mascot"></div>
+          <span class="stage-caption" id="stage-caption">Your new little buddy is waking up.</span>
+        </div>
+        <div class="mood-copy"><pre class="ascii-face" id="ascii-face" aria-label="ASCII face of the current mood">~(^w^)~</pre><span class="quote-mark">“</span><p id="mood-sentence">I’m getting my paws ready to explore your system!</p></div>
+        <div class="pet-foot"><span id="updated-at">Waiting for the first real measurement…</span><span class="scope-tag" id="scope-tag">Scope: waiting</span></div>
+      </article>
+
+      <article class="card metrics-card">
+        <div class="card-heading"><div><p class="eyebrow">Little system check</p><h2>How things are going</h2></div><span class="live-dot">LIVE</span></div>
+        <div class="metrics-grid">
+          <div class="metric"><div class="metric-top"><span class="metric-icon cpu-icon">◉</span><span>CPU</span></div><strong id="cpu-value">N/A</strong><div class="meter"><span id="cpu-meter"></span></div></div>
+          <div class="metric"><div class="metric-top"><span class="metric-icon memory-icon">▤</span><span>Memory</span></div><strong id="memory-value">N/A</strong><div class="meter"><span id="memory-meter"></span></div></div>
+          <div class="metric"><div class="metric-top"><span class="metric-icon disk-icon">◌</span><span>Free disk</span></div><strong id="disk-value">N/A</strong><div class="meter"><span id="disk-meter"></span></div></div>
+          <div class="metric"><div class="metric-top"><span class="metric-icon temp-icon">♨</span><span>CPU temperature</span></div><strong id="temp-value">N/A</strong><div class="metric-foot" id="temp-note">Not exposed by this runtime</div></div>
+          <div class="metric metric-wide"><div class="metric-top"><span class="metric-icon net-icon">↕</span><span>Network</span></div><strong id="network-value">N/A</strong><div class="metric-foot" id="load-value">Load average: N/A</div></div>
+        </div>
+        <p class="data-note" id="data-note">Real measurements will appear here once the collector starts.</p>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="card alerts-card"><div class="card-heading"><div><p class="eyebrow">A little heads-up</p><h2>Recent alerts</h2></div><span class="count-badge" id="alert-count">0</span></div><ol id="alerts-list" class="alerts-list"><li class="empty-state">No alerts yet. Your otter is keeping an eye out.</li></ol></article>
+      <article class="card moods-card"><div class="card-heading"><div><p class="eyebrow">Seven ways to feel</p><h2>Otter moods</h2></div></div><div id="mood-gallery" class="mood-gallery"></div></article>
+    </section>
+
+    <footer class="footer"><span>Made with care, whiskers, and real system data.</span><span>Thresholds come from recorded measurements - see DESIGN.md.</span></footer>
+  </main>
+
+  <template id="otter-template">
+    <svg class="otter-art" viewBox="0 0 360 300" role="img" aria-label="Original illustrated otter mascot">
+      <ellipse class="shadow" cx="181" cy="270" rx="103" ry="15"/>
+      <path class="tail" d="M252 219c45-1 63 26 52 47-10 19-40 11-58-4-13-10-17-23-10-34z"/>
+      <path class="tail-shine" d="M276 229c18 2 27 11 28 20"/>
+      <ellipse class="body" cx="181" cy="207" rx="82" ry="70"/>
+      <ellipse class="belly" cx="184" cy="220" rx="47" ry="48"/>
+      <ellipse class="ear ear-left" cx="111" cy="107" rx="24" ry="28"/><ellipse class="ear-inner" cx="115" cy="108" rx="12" ry="15"/>
+      <ellipse class="ear ear-right" cx="249" cy="107" rx="24" ry="28"/><ellipse class="ear-inner" cx="245" cy="108" rx="12" ry="15"/>
+      <ellipse class="head" cx="180" cy="143" rx="82" ry="70"/>
+      <ellipse class="muzzle" cx="180" cy="171" rx="43" ry="29"/>
+      <ellipse class="muzzle-patch" cx="158" cy="168" rx="23" ry="17"/><ellipse class="muzzle-patch" cx="202" cy="168" rx="23" ry="17"/>
+      <ellipse class="nose" cx="180" cy="157" rx="12" ry="8"/>
+      <g class="face face-happy"><ellipse class="eye" cx="151" cy="137" rx="6" ry="8"/><ellipse class="eye" cx="209" cy="137" rx="6" ry="8"/><path class="smile" d="M168 178q12 12 24 0"/></g>
+      <g class="face face-tired"><path class="lid" d="M142 140q9-12 19 0M200 140q9-12 19 0"/><circle class="sleep-eye" cx="151" cy="143" r="4"/><circle class="sleep-eye" cx="209" cy="143" r="4"/><path class="small-mouth" d="M175 179q5 5 10 0"/></g>
+      <g class="face face-hungry"><ellipse class="eye" cx="151" cy="137" rx="6" ry="8"/><ellipse class="eye" cx="209" cy="137" rx="6" ry="8"/><path class="hungry-mouth" d="M171 174q9-11 18 0q-2 16-9 16t-9-16z"/><path class="tongue" d="M180 187q8 0 8 7"/></g>
+      <g class="face face-feverish"><path class="worried-brow" d="m143 127 15 4m44-4-15 4"/><ellipse class="eye" cx="151" cy="140" rx="6" ry="8"/><ellipse class="eye" cx="209" cy="140" rx="6" ry="8"/><path class="small-mouth" d="M174 180q6-6 12 0"/><path class="sweat" d="M239 137q-9 12 0 15q9-3 0-15z"/></g>
+      <g class="face face-scared"><ellipse class="wide-eye" cx="151" cy="139" rx="11" ry="14"/><ellipse class="wide-eye" cx="209" cy="139" rx="11" ry="14"/><circle class="pupil" cx="151" cy="141" r="4"/><circle class="pupil" cx="209" cy="141" r="4"/><ellipse class="oh-mouth" cx="180" cy="180" rx="7" ry="10"/></g>
+      <g class="face face-worried"><path class="worried-brow" d="m142 127 17 5m44-5-17 5"/><ellipse class="eye" cx="151" cy="140" rx="6" ry="8"/><ellipse class="eye" cx="209" cy="140" rx="6" ry="8"/><path class="frown" d="M169 184q11-11 22 0"/></g>
+      <g class="face face-sleeping"><path class="closed-eye" d="M142 141q9 8 18 0M200 141q9 8 18 0"/><path class="sleep-mouth" d="M175 178q5 5 10 0"/><text class="zzz" x="246" y="91">Z</text><text class="zzz zzz-two" x="266" y="72">z</text></g>
+      <ellipse class="blush" cx="129" cy="163" rx="12" ry="6"/><ellipse class="blush" cx="231" cy="163" rx="12" ry="6"/>
+      <path class="whisker" d="M140 174q-20-6-28-2m108 2q20-6 28-2"/>
+      <ellipse class="paw" cx="126" cy="249" rx="25" ry="13"/><ellipse class="paw" cx="236" cy="249" rx="25" ry="13"/>
+      <path class="paw-line" d="M119 246v7m9-8v8m101-8v8m9-7v7"/>
+      <path class="water-drop" d="M77 138q-8 12 0 14q8-2 0-14z"/>
+      <path class="water-drop drop-two" d="M282 167q-7 10 0 12q7-2 0-12z"/>
+    </svg>
+  </template>
+  <script type="module" src="js/otter-3d.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

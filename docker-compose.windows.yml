@@ -1,0 +1,51 @@
+﻿name: syspet-otter-windows
+
+x-restricted-container: &restricted-container
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=16m
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  pids_limit: 64
+
+services:
+  brain:
+    build: ./brain
+    env_file:
+      - ./config/defaults.env
+    environment:
+      SYSPET_SCOPE: windows-host
+    volumes:
+      - ./data:/data
+    network_mode: none
+    restart: unless-stopped
+    <<: *restricted-container
+
+  guard:
+    build: ./guard
+    env_file:
+      - ./config/defaults.env
+    environment:
+      SYSPET_SCOPE: windows-host
+    volumes:
+      - ./data:/data
+    network_mode: none
+    restart: unless-stopped
+    <<: *restricted-container
+
+  web:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+      - ./web/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./data:/var/lib/syspet-data:ro
+      - ./config/settings.json:/var/lib/syspet-config/settings.json:ro
+    depends_on:
+      - brain
+      - guard
+    restart: unless-stopped
+    <<: *restricted-container

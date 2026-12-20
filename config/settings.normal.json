@@ -1,0 +1,20 @@
+{
+  "threshold_profile": "normal",
+  "sample_interval_seconds": 10,
+  "stale_after_seconds": 30,
+  "security_recent_seconds": 300,
+  "mood_priority": ["scared", "feverish", "hungry", "tired", "worried", "sleeping", "forecast"],
+  "thresholds": {
+    "cpu_warning_percent": 80,
+    "memory_warning_percent": 90,
+    "disk_free_warning_percent": 10,
+    "temperature_warning_c": 85,
+    "fever_use_activity_proxy": false,
+    "fever_extra_metric_name": "cpu_runnable_processes",
+    "fever_extra_warning": 6,
+    "low_activity_cpu_percent": 5,
+    "sleep_after_minutes": 5
+  },
+  "thresholds_are_provisional": true,
+  "notes": "Suggested normal profile. Review against the team's measurements before adopting it."
+}

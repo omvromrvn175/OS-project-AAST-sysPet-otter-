@@ -1,0 +1,20 @@
+{
+  "threshold_profile": "test",
+  "sample_interval_seconds": 5,
+  "stale_after_seconds": 20,
+  "security_recent_seconds": 60,
+  "mood_priority": ["scared", "feverish", "tired", "worried", "hungry", "sleeping", "forecast"],
+  "thresholds": {
+    "cpu_warning_percent": 35,
+    "memory_warning_percent": 80,
+    "disk_free_warning_percent": 10,
+    "temperature_warning_c": 65,
+    "fever_use_activity_proxy": false,
+    "fever_extra_metric_name": "cpu_runnable_processes",
+    "fever_extra_warning": 8,
+    "low_activity_cpu_percent": 20,
+    "sleep_after_minutes": 1
+  },
+  "thresholds_are_provisional": true,
+  "notes": "Test profile. CPU and memory moods take priority over low disk space. Disk warnings remain active. The processor queue is not a temperature reading."
+}
