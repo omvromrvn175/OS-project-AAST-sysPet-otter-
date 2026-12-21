@@ -1,0 +1,28 @@
+{
+  "threshold_profile": "provisional",
+  "sample_interval_seconds": 5,
+  "stale_after_seconds": 25,
+  "security_recent_seconds": 300,
+  "mood_priority": [
+    "scared",
+    "feverish",
+    "hungry",
+    "tired",
+    "worried",
+    "forecast",
+    "sleeping"
+  ],
+  "thresholds": {
+    "cpu_warning_percent": 60,
+    "memory_warning_percent": 80,
+    "disk_free_warning_percent": 10,
+    "temperature_warning_c": 85,
+    "fever_use_activity_proxy": true,
+    "fever_extra_metric_name": "cpu_processor_queue_length",
+    "fever_extra_warning": 15,
+    "low_activity_cpu_percent": 20,
+    "sleep_after_minutes": 2
+  },
+  "thresholds_are_provisional": true,
+  "notes": "Windows host: CPU busy time, available physical memory, system drive free space, network counters and processor queue length. Thresholds are provisional until confirmed by real stress diaries. Queue length is an activity proxy, not a temperature. Temperature requires optional hardware monitor."
+}

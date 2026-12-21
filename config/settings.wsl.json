@@ -1,0 +1,28 @@
+{
+  "threshold_profile": "provisional",
+  "sample_interval_seconds": 10,
+  "stale_after_seconds": 30,
+  "security_recent_seconds": 300,
+  "mood_priority": [
+    "scared",
+    "feverish",
+    "hungry",
+    "tired",
+    "worried",
+    "forecast",
+    "sleeping"
+  ],
+  "thresholds": {
+    "cpu_warning_percent": 60,
+    "memory_warning_percent": 80,
+    "disk_free_warning_percent": 10,
+    "temperature_warning_c": 85,
+    "fever_use_activity_proxy": true,
+    "fever_extra_metric_name": "cpu_runnable_processes",
+    "fever_extra_warning": 15,
+    "low_activity_cpu_percent": 20,
+    "sleep_after_minutes": 2
+  },
+  "thresholds_are_provisional": true,
+  "notes": "Measured profile derived from 718 real samples (evidence/stress-diary/analysis-windows-host.md). CPU 60 = above the baseline maximum (49). Memory and disk have not yet been stressed on this machine; the team must confirm them with its own stress diary. Feverish uses the processor-queue activity proxy because the Windows collector reads no CPU temperature. config/settings.test.json is the fast demo/test profile."
+}

@@ -1,0 +1,2 @@
+# Threshold profiles
+Normal Windows defaults: CPU 60%, RAM 80%, free disk 10%, CPU temperature 85 C, processor queue 15 if temperature unavailable, sleeping after 2 minutes of low CPU. These are provisional. To demonstrate a rule with lower thresholds, back up settings.json, copy settings.test.json over it, label the test, and restore settings.windows.json afterward. No simulated data is recorded by the normal launcher.
