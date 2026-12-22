@@ -1,0 +1,28 @@
+{
+  "threshold_profile": "demo-lowered",
+  "sample_interval_seconds": 5,
+  "stale_after_seconds": 25,
+  "security_recent_seconds": 300,
+  "mood_priority": [
+    "scared",
+    "feverish",
+    "hungry",
+    "tired",
+    "worried",
+    "forecast",
+    "sleeping"
+  ],
+  "thresholds": {
+    "cpu_warning_percent": 25,
+    "memory_warning_percent": 40,
+    "disk_free_warning_percent": 50,
+    "temperature_warning_c": 85,
+    "fever_use_activity_proxy": true,
+    "fever_extra_metric_name": "cpu_processor_queue_length",
+    "fever_extra_warning": 5,
+    "low_activity_cpu_percent": 20,
+    "sleep_after_minutes": 0.25
+  },
+  "thresholds_are_provisional": true,
+  "notes": "Optional lowered thresholds for a clearly labeled demo; not stress evidence."
+}
